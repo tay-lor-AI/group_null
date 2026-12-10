@@ -1,60 +1,50 @@
 package com.groupnull.q2aa3;
-
-import java.util.ArrayList;
-import java.util.List;
+java.util.ArrayList;
 
 public class Dialogue {
-    private final String id;
-    private final Character speaker;
-    private final String content;
+    private String ID, content;
+    private Character speaker;
     private Dialogue nextDialogue;
-    private final List<Choice> choices = new ArrayList<>();
+    private ArrayList<Choice> choiceList;
 
-    public Dialogue(String id, Character speaker, String content) {
-        this.id = id;
+    public Dialogue(String ID, Character speaker, String content) {
+        this.ID = "0" + ID;
         this.speaker = speaker;
         this.content = content;
         this.nextDialogue = null;
+        this.choiceList = null;
     }
 
-    public Dialogue(String id, Character speaker, String content, Dialogue nextDialogue) {
-        this.id = id;
+    public Dialogue(String ID, Character speaker, String content, Dialogue nextDialogue) {
+        this.ID = "0" + ID;
         this.speaker = speaker;
         this.content = content;
         this.nextDialogue = nextDialogue;
+        this.choiceList = null;
     }
 
-    // getters & setters
-
-    public String getId() { 
-        return id; 
+    public Dialogue(String ID, Character speaker, String content, ArrayList<Choice> choiceList) {
+        this.ID = "0" + ID;
+        this.speaker = speaker;
+        this.content = content;
+        this.nextDialogue = null;
+        this.choiceList = choiceList;
     }
 
-    public Character getSpeaker() { 
-        return speaker; 
+    // getters
+    public String getID() {
+        return ID;
     }
 
-    public String getContent() { 
-        return content; 
+    public String getContent() {
+        return content;
     }
 
-    public Dialogue getNextDialogue() { 
-        return nextDialogue; 
+    public Character getSpeaker() {
+        return speaker;
     }
 
-    public void setNextDialogue(Dialogue next) { 
-        this.nextDialogue = next; 
-    }
-
-    public List<Choice> getChoices() { 
-        return choices; 
-    }
-
-    public void addChoice(Choice choice) { 
-        choices.add(choice); 
-    }
-
-    public boolean hasChoices() { 
-        return !choices.isEmpty(); 
+    public Dialogue getNextDialouge() {
+        return nextDialogue;
     }
 }
