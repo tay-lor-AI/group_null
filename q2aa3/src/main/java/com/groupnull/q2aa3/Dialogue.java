@@ -1,4 +1,6 @@
-package com.groupnull.q2aa3;java.util.ArrayList;
+package com.groupnull.q2aa3;
+
+import java.util.ArrayList;
 
 public class Dialogue {
     protected String ID;
