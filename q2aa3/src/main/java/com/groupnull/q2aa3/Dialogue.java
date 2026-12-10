@@ -1,8 +1,8 @@
-package com.groupnull.q2aa3;
-java.util.ArrayList;
+package com.groupnull.q2aa3;java.util.ArrayList;
 
 public class Dialogue {
-    private String ID, content;
+    protected String ID;
+    private String content;
     private Character speaker;
     private Dialogue nextDialogue;
     private ArrayList<Choice> choiceList;
