@@ -35,4 +35,12 @@ public class Dialogue {
     public Dialogue getNextDialouge() {
         return nextDialogue;
     }
+
+    // method
+    public void display() {
+        System.out.println(content);
+        if (nextDialogue != null) {
+            nextDialogue.display();
+        }
+    }
 }
