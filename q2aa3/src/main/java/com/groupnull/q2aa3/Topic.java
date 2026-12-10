@@ -1,20 +1,21 @@
 package com.groupnull.q2aa3;
+java.util.ArrayList;
 
 public class Topic {
-    private ArrayList<Dialogue> dialogueList;
+    private Dialogue correspondingDialogue;
     private boolean accessible;
     private String alignment;
 
-    public Topic(ArrayList<Dialogue> dialogueList, boolean accessible, String alignment) {
-        this.dialogueList = dialogueList;
+    public Topic(Dialogue correspondingDialogue, boolean accessible, String alignment) {
+        this.correspondingDialogue = correspondingDialogue;
         this.accessible = accessible;
         this.alignment = alignment;
     }
 
     // getters
 
-    public ArrayList<Dialogue> getDialogueList() {
-        return dialogueList;
+    public Dialogue getCorrespondingDialogue() {
+        return correspondingDialogue;
     }
 
     public boolean isAccessible() {
@@ -29,5 +30,12 @@ public class Topic {
 
     public void unlock(){
         accessible = true;
+    }
+
+    public boolean aligned(Character character){
+        if (character.getAlignment().equals(alignment)) {
+            return true;
+        }
+        return false;
     }
 }
