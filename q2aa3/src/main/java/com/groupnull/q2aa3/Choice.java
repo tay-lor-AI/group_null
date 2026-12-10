@@ -1,34 +1,29 @@
 package com.groupnull.q2aa3;
 
 public class Choice extends Dialogue{
-    private ArrayList<String> decision;
-    private ArrayList<String> displayedRep;
-    private ArrayList<Dialogue> correspondingDialogues;
+    private int displayedRep;
 
-    public Choice(ArrayList<String> decision, ArrayList<String> displayedRep, ArrayList<Dialogue> correspondingDialogues) {
-        this.decision = decision;
+    public Choice(String ID, String speaker, String content, Dialogue nextDialogue, int displayedRep) {
+        super(speaker, content, nextDialogue);
+        this.ID = "1" + ID;
         this.displayedRep = displayedRep;
-        this.correspondingDialogues = correspondingDialogues;
     }
 
     // getters
 
-    public ArrayList<String> getDecision() {
-        return decision;
-    }
-
-    public ArrayList<String> getDisplayedRep() {
+    public int getDisplayedRep() {
         return displayedRep;
-    }
-
-    public ArrayList<Dialogue> getCorrespondingDialogues() {
-        return correspondingDialogues;
     }
 
     // methods
 
-    public Dialogue choose(int index){
-        return correspondingDialogues.get(index);
+    public Dialogue choose() {
+        System.out.println("You chose: " + content);
+        System.out.println(displayedRep);
+        return nextDialogue;
     }
-    
+
+    public void repAdjustment() {
+        
+    }
 }
