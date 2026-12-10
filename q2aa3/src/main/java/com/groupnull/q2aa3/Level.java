@@ -1,5 +1,6 @@
 package com.groupnull.q2aa3;
-java.util.ArrayList;
+
+import java.util.ArrayList;
 
 public class Level {
     private boolean unlocked;
@@ -19,7 +20,7 @@ public class Level {
     }
 
     // getters
-   
+
     public Character getCulprit() {
         return culprit;
     }
@@ -35,19 +36,18 @@ public class Level {
     public boolean isCompleted() {
         return completed;
     }
-    
+
     // methods
 
-    public String check(Character suspect){
-        if (suspect == culprit){
+    public String check(Character suspect) {
+        if (suspect == culprit) {
             return "Correct! The culprit is " + culprit.getName() + ".";
-        }
-        else{
+        } else {
             return "Incorrect. The culprit is not " + suspect.getName() + ".";
         }
     }
 
-    public void advanceNextDay(){
+    public void advanceNextDay() {
         days++;
     }
 }

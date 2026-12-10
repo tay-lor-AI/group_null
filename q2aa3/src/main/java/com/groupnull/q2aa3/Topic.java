@@ -1,5 +1,6 @@
 package com.groupnull.q2aa3;
-java.util.ArrayList;
+
+import java.util.ArrayList;
 
 public class Topic {
     private Dialogue correspondingDialogue;
@@ -26,13 +27,13 @@ public class Topic {
         return alignment;
     }
 
-    //methods
+    // methods
 
-    public void unlock(){
+    public void unlock() {
         accessible = true;
     }
 
-    public boolean aligned(Character character){
+    public boolean aligned(Character character) {
         if (character.getAlignment().equals(alignment)) {
             return true;
         }

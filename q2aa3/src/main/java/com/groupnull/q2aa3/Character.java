@@ -43,8 +43,7 @@ public class Character {
 
     public void discuss(Topic topic) {
         if (discussionPoints.contains(topic)) {
-            ArrayList<Dialogue> mustPrint = topic.getDialogueList();
-            mustPrint[0].display();
+            topic.choose();
         }
     }
 }
