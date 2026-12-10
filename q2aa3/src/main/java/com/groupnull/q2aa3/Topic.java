@@ -12,6 +12,7 @@ public class Topic {
     }
 
     // getters
+
     public ArrayList<Dialogue> getDialogueList() {
         return dialogueList;
     }
@@ -22,5 +23,11 @@ public class Topic {
 
     public String getAlignment() {
         return alignment;
+    }
+
+    //methods
+
+    public void unlock(){
+        accessible = true;
     }
 }

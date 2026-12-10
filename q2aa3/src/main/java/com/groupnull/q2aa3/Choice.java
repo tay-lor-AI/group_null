@@ -12,6 +12,7 @@ public class Choice extends Dialogue{
     }
 
     // getters
+
     public ArrayList<String> getDecision() {
         return decision;
     }
@@ -23,4 +24,11 @@ public class Choice extends Dialogue{
     public ArrayList<Dialogue> getCorrespondingDialogues() {
         return correspondingDialogues;
     }
+
+    // methods
+
+    public Dialogue choose(int index){
+        return correspondingDialogues.get(index);
+    }
+    
 }
