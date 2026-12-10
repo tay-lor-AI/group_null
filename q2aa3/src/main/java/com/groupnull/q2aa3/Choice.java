@@ -1,29 +1,30 @@
 package com.groupnull.q2aa3;
 
-public class Choice extends Dialogue{
-    private int displayedRep;
+public class Choice extends Dialogue {
+    private final String displayedRepFeedback;
+    private final int favorabilityChange;
+    private final Topic topicToUnlock;
 
-    public Choice(String ID, String speaker, String content, Dialogue nextDialogue, int displayedRep) {
-        super(speaker, content, nextDialogue);
-        this.ID = "1" + ID;
-        this.displayedRep = displayedRep;
+    public Choice(String id, Character speaker, String content, Dialogue nextDialogue, String displayedRepFeedback, int favorabilityChange, Topic topicToUnlock) {
+        super(id, speaker, content, nextDialogue);
+        this.displayedRepFeedback = displayedRepFeedback;
+        this.favorabilityChange = favorabilityChange;
+        this.topicToUnlock = topicToUnlock;
     }
 
     // getters
 
-    public int getDisplayedRep() {
-        return displayedRep;
+    public String getDisplayedRepFeedback() { 
+        return displayedRepFeedback; 
     }
 
     // methods
 
-    public Dialogue choose() {
-        System.out.println("You chose: " + content);
-        System.out.println(displayedRep);
-        return nextDialogue;
-    }
-
-    public void repAdjustment() {
-        
+    public Dialogue choose(Character target) {
+        target.adjustFavorability(favorabilityChange);
+        if (topicToUnlock != null) {
+            topicToUnlock.unlock();
+        }
+        return getNextDialogue();
     }
 }

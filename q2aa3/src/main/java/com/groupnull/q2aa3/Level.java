@@ -1,5 +1,6 @@
 package com.groupnull.q2aa3;
-java.util.ArrayList;
+
+import java.util.ArrayList;
 
 public class Level {
     private boolean unlocked;
@@ -9,9 +10,9 @@ public class Level {
     private Character culprit;
     private ArrayList<Scene> Scenelist;
 
-    public Level(boolean unlocked, boolean completed, int maxDays, Character culprit, ArrayList<Scene> scenelist) {
+    public Level(boolean unlocked, int maxDays, Character culprit, ArrayList<Scene> scenelist) {
         this.unlocked = unlocked;
-        this.completed = completed;
+        this.completed = false;
         this.days = 0;
         this.maxDays = maxDays;
         this.culprit = culprit;
@@ -35,19 +36,33 @@ public class Level {
     public boolean isCompleted() {
         return completed;
     }
+
+    public int getDays() {
+        return days;
+    }
+
+    public int getMaxDays() {
+        return maxDays;
+    }
     
     // methods
 
     public String check(Character suspect){
         if (suspect == culprit){
-            return "Correct! The culprit is " + culprit.getName() + ".";
+            completed = true;
+            return ("Correct! The culprit is " + culprit.getName() + ".");
         }
         else{
-            return "Incorrect. The culprit is not " + suspect.getName() + ".";
+            return ("Incorrect. The culprit is not " + suspect.getName() + ".");
         }
     }
 
     public void advanceNextDay(){
-        days++;
+        if (days >= maxDays){
+            System.out.println("You are out of time. Choose a suspect to accuse.");
+        }
+        else{
+            System.out.println("You have advanced to the next day.");
+        }
     }
 }

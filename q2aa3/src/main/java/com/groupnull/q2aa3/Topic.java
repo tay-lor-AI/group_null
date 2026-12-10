@@ -1,18 +1,26 @@
 package com.groupnull.q2aa3;
-java.util.ArrayList;
+import java.util.ArrayList;
+
+public enum Alignment { HONEST, CHAOTIC, CUNNING }
 
 public class Topic {
+    private final String name;
     private Dialogue correspondingDialogue;
     private boolean accessible;
     private String alignment;
 
-    public Topic(Dialogue correspondingDialogue, boolean accessible, String alignment) {
+    public Topic(String name, Dialogue correspondingDialogue, boolean accessible, String alignment) {
+        this.name = name;
         this.correspondingDialogue = correspondingDialogue;
         this.accessible = accessible;
         this.alignment = alignment;
     }
 
     // getters
+
+    public String getName() {
+        return name;
+    }
 
     public Dialogue getCorrespondingDialogue() {
         return correspondingDialogue;
@@ -32,10 +40,7 @@ public class Topic {
         accessible = true;
     }
 
-    public boolean aligned(Character character){
-        if (character.getAlignment().equals(alignment)) {
-            return true;
-        }
-        return false;
+    public boolean aligned(GameCharacter character) {
+        return (character.getAlignment() == alignment);
     }
 }
