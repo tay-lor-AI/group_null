@@ -7,7 +7,7 @@ public class Dialogue {
     private final String content;
     private final Character speaker;
     private Dialogue nextDialogue;
-    private ArrayList<Choice> choiceList = new ArrayList<>();
+    private final ArrayList<Choice> choiceList = new ArrayList<>();
 
     public Dialogue(String id, Character speaker, String content) {
         this.id = id;
@@ -59,5 +59,8 @@ public class Dialogue {
     public void display() {
         Scene.current = this;
         System.out.println(content);
+        if (nextDialogue != null) {
+            nextDialogue.display();
+        }
     }
 }

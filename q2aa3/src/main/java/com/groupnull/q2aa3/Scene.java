@@ -4,8 +4,8 @@ import java.util.ArrayList;
 
 public class Scene {
     private final String id;
-    private ArrayList<Character> characterList;
-    private ArrayList<Dialogue> dialogueList;
+    private final ArrayList<Character> characterList;
+    private final ArrayList<Dialogue> dialogueList;
     protected static Dialogue current = null;
 
     public Scene(String id, ArrayList<Character> characters, ArrayList<Dialogue> dialogue) {
@@ -26,12 +26,16 @@ public class Scene {
         return dialogueList;
     }
 
+    public void show(Dialogue dialogue) {
+        dialogue.getSpeaker().display(0);
+        dialogue.display();
+    }
+
     public void start() {
         if (dialogueList.isEmpty()) {
             return;
         }
-        dialogueList.get(0).getSpeaker().display(0);
-        dialogueList.get(0).display();
+        show(dialogueList.get(0));
     }
 
     public void end() {
