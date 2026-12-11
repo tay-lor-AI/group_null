@@ -9,13 +9,15 @@ public class Level {
     private int maxDays;
     private Character culprit;
     private ArrayList<Scene> sceneList;
+    private Level nextLevel;
 
-    public Level(boolean unlocked, int maxDays, Character culprit, ArrayList<Scene> sceneList) {
+    public Level(boolean unlocked, int maxDays, Character culprit, ArrayList<Scene> sceneList, Level nextLevel) {
         this.unlocked = unlocked;
         this.completed = false;
         this.days = 0;
         this.maxDays = maxDays;
         this.culprit = culprit;
+        this.nextLevel = nextLevel;
         this.sceneList = sceneList;
     }
 
@@ -45,11 +47,16 @@ public class Level {
         return maxDays;
     }
 
+    public Level getNextLevel() {
+        return nextLevel;
+    }
+
     // methods
 
     public String check(Character suspect) {
         if (suspect == culprit) {
             completed = true;
+            nextLevel.unlocked = true;
             return "Correct! The culprit is " + culprit.getName() + ".";
         } else {
             return "Incorrect. The culprit is not " + suspect.getName() + ".";
