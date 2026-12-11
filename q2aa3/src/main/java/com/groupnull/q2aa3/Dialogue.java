@@ -55,4 +55,12 @@ public class Dialogue {
     public boolean hasChoices() {
         return !choiceList.isEmpty();
     }
+
+    public void display() {
+        Scene.current = this;
+        System.out.println(content);
+        if (nextDialogue != null) {
+            nextDialogue.display();
+        }
+    }
 }

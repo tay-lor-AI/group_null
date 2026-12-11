@@ -11,18 +11,13 @@ public class Character {
     private ArrayList<Image> sprites = new ArrayList<>(); // not currently used
 
     public Character(String name, Alignment alignment) {
-        this.name = name;
-        this.alignment = alignment;
-        this.favorability = 0;
-        this.sprites = null;
+        this(name, alignment, 0);
     }
 
-    // if favorability must be defined
     public Character(String name, Alignment alignment, int favorability) {
         this.name = name;
         this.alignment = alignment;
         this.favorability = favorability;
-        this.sprites = null;
     }
 
     // getters
@@ -42,6 +37,10 @@ public class Character {
         return topicList;
     }
 
+    public ArrayList<Image> getSprites() {
+        return sprites;
+    }
+
     // methods
 
     public void addTopic(Topic topic) {
@@ -57,5 +56,9 @@ public class Character {
             return topic.getCorrespondingDialogue();
         }
         return null;
+    }
+
+    public void display(int spriteNumber) {
+        System.out.printf("%s sprite changes to sprite number %d%n \n", this.name, spriteNumber);
     }
 }
