@@ -27,8 +27,8 @@ public class Scene {
     }
 
     public void start() {
-        dialogueList.get(0).display();
         dialogueList.get(0).getSpeaker().display(0);
+        dialogueList.get(0).display();
     }
 
     public void end() {
