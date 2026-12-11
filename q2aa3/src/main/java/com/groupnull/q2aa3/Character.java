@@ -2,10 +2,6 @@ package com.groupnull.q2aa3;
 
 import java.util.ArrayList;
 
-public enum Alignment {
-    LAWFUL, NEUTRAL, CHAOTIC
-}
-
 public class Character {
     private final String name;
     private final Alignment alignment;
