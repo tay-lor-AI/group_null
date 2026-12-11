@@ -52,7 +52,7 @@ public class Character {
     }
 
     public Dialogue discuss(Topic topic) {
-        if (discussionPoints.contains(topic) && topic.isAccessible()) {
+        if (topicList.contains(topic) && topic.isAccessible()) {
             return topic.getCorrespondingDialogue();
         }
         return null;

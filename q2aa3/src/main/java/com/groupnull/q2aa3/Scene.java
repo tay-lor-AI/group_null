@@ -36,6 +36,6 @@ public class Scene {
 
     public void end() {
         current = null;
-        System.out.println("Scene ends, sprite is removed and the current displayed ");
+        System.out.println("Scene ends, sprite is removed and the current displayed dialogue.");
     }
 }

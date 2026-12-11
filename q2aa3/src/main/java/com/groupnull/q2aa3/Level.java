@@ -54,6 +54,9 @@ public class Level {
     // methods
 
     public String check(Character suspect) {
+        if (suspect == null) {
+            return "Select a suspect first.";
+        }
         if (suspect == culprit) {
             completed = true;
             nextLevel.unlocked = true;
