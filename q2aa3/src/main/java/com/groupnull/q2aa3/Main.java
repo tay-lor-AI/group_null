@@ -22,7 +22,7 @@ public class Main {
 
         // First Level is Selected and Opening Scene is Played (not real rn)
         if (level1.isUnlocked()) {
-            for (Scene s : level1S) {
+            for (Scene s : level1.getScenelist()) {
                 s.start();
                 level1.advanceNextDay();
             }
