@@ -21,6 +21,10 @@ public class Level {
         this.sceneList = sceneList;
     }
 
+    public Level(boolean unlocked, int maxDays, Character culprit, ArrayList<Scene> sceneList) {
+        this(unlocked, maxDays, culprit, sceneList, null);
+    }
+
     // getters
 
     public Character getCulprit() {
@@ -67,10 +71,9 @@ public class Level {
     }
 
     public void advanceNextDay() {
-        if (days >= maxDays){
+        if (days >= maxDays) {
             System.out.println("You are out of time. Choose a suspect to accuse.");
-        }
-        else{
+        } else {
             days++;
             System.out.println("You have advanced to the next day.");
         }
