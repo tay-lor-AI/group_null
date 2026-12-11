@@ -3,19 +3,19 @@ package com.groupnull.q2aa3;
 import java.util.ArrayList;
 
 public class Scene {
-    private final String ID;
+    private final String id;
     private ArrayList<Character> characterList;
     private ArrayList<Dialogue> dialogueList;
     protected static Dialogue current = null;
 
-    public Scene(String ID, ArrayList<Character> characters, ArrayList<Dialogue> dialogue) {
-        this.ID = ID;
+    public Scene(String id, ArrayList<Character> characters, ArrayList<Dialogue> dialogue) {
+        this.id = id;
         this.characterList = characters;
         this.dialogueList = dialogue;
     }
 
     public String getID() {
-        return ID;
+        return id;
     }
 
     public ArrayList<Character> getCharacterList() {
