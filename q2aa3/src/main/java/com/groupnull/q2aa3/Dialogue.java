@@ -3,7 +3,7 @@ package com.groupnull.q2aa3;
 import java.util.ArrayList;
 
 public class Dialogue {
-    protected final String id;
+    protected String id;
     private final String content;
     private final Character speaker;
     private Dialogue nextDialogue;

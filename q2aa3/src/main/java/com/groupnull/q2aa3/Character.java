@@ -1,6 +1,7 @@
 package com.groupnull.q2aa3;
 
 import java.util.ArrayList;
+import java.awt.Image;
 
 public enum Alignment {
     LAWFUL, NEUTRAL, CHAOTIC
@@ -11,11 +12,13 @@ public class Character {
     private final Alignment alignment;
     private int favorability;
     private final ArrayList<Topic> topicList = new ArrayList<>();
+    private ArrayList<Image> sprites = new ArrayList<>(); // not currently used
 
     public Character(String name, Alignment alignment) {
         this.name = name;
         this.alignment = alignment;
         this.favorability = 0;
+        this.sprites = null;
     }
 
     // if favorability must be defined
@@ -23,6 +26,7 @@ public class Character {
         this.name = name;
         this.alignment = alignment;
         this.favorability = favorability;
+        this.sprites = null;
     }
 
     // getters

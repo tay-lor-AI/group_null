@@ -5,7 +5,8 @@ public class Choice extends Dialogue {
     private final int favorabilityChange;
     private final Topic topicToUnlock;
 
-    public Choice(String id, Character speaker, String content, Dialogue nextDialogue, int displayedRep, String displayedRepFeedback, int favorabilityChange, Topic topicToUnlock) {
+    public Choice(String id, Character speaker, String content, Dialogue nextDialogue, int displayedRep,
+            String displayedRepFeedback, int favorabilityChange, Topic topicToUnlock) {
         super(id, speaker, content, nextDialogue);
         this.id = "1" + id;
         this.displayedRepFeedback = displayedRepFeedback;
@@ -26,6 +27,6 @@ public class Choice extends Dialogue {
         if (topicToUnlock != null) {
             topicToUnlock.unlock();
         }
-        return getNextDialogue();
+        return this.getNextDialouge();
     }
 }
