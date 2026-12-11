@@ -6,7 +6,7 @@ public class Character {
     private final String name;
     private final Alignment alignment;
     private int favorability;
-    private final ArrayList<Topic> topicList = new ArrayList<>();
+    private final ArrayList<Topic> discussionPoints = new ArrayList<>();
 
     public Character(String name, Alignment alignment) {
         this.name = name;
@@ -34,14 +34,14 @@ public class Character {
         return favorability;
     }
 
-    public ArrayList<Topic> getTopicList() {
-        return topicList;
+    public ArrayList<Topic> getDiscussionPoints() {
+        return discussionPoints;
     }
 
     // methods
 
     public void addTopic(Topic topic) {
-        topicList.add(topic);
+        discussionPoints.add(topic);
     }
 
     public void adjustFavorability(int change) {
@@ -49,7 +49,7 @@ public class Character {
     }
 
     public Dialogue discuss(Topic topic) {
-        if (topicList.contains(topic) && topic.isAccessible()) {
+        if (discussionPoints.contains(topic) && topic.isAccessible()) {
             return topic.getCorrespondingDialogue();
         }
         return null;
