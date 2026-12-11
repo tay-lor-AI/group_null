@@ -8,7 +8,6 @@ public class Choice extends Dialogue {
     public Choice(String id, Character speaker, String content, Dialogue nextDialogue, int displayedRep,
             String displayedRepFeedback, int favorabilityChange, Topic topicToUnlock) {
         super(id, speaker, content, nextDialogue);
-        this.id = "1" + id;
         this.displayedRepFeedback = displayedRepFeedback;
         this.favorabilityChange = favorabilityChange;
         this.topicToUnlock = topicToUnlock;

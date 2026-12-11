@@ -10,14 +10,14 @@ public class Dialogue {
     private ArrayList<Choice> choiceList = new ArrayList<>();
 
     public Dialogue(String id, Character speaker, String content) {
-        this.id = "0" + id;
+        this.id = id;
         this.speaker = speaker;
         this.content = content;
         this.nextDialogue = null;
     }
 
     public Dialogue(String id, Character speaker, String content, Dialogue nextDialogue) {
-        this.id = "0" + id;
+        this.id = id;
         this.speaker = speaker;
         this.content = content;
         this.nextDialogue = nextDialogue;
