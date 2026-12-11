@@ -59,8 +59,5 @@ public class Dialogue {
     public void display() {
         Scene.current = this;
         System.out.println(content);
-        if (nextDialogue != null) {
-            nextDialogue.display();
-        }
     }
 }

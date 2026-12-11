@@ -8,15 +8,15 @@ public class Level {
     private int days;
     private int maxDays;
     private Character culprit;
-    private ArrayList<Scene> Scenelist;
+    private ArrayList<Scene> sceneList;
 
-    public Level(boolean unlocked, int maxDays, Character culprit, ArrayList<Scene> scenelist) {
+    public Level(boolean unlocked, int maxDays, Character culprit, ArrayList<Scene> sceneList) {
         this.unlocked = unlocked;
         this.completed = false;
         this.days = 0;
         this.maxDays = maxDays;
         this.culprit = culprit;
-        this.Scenelist = scenelist;
+        this.sceneList = sceneList;
     }
 
     // getters
@@ -26,7 +26,7 @@ public class Level {
     }
 
     public ArrayList<Scene> getScenelist() {
-        return Scenelist;
+        return sceneList;
     }
 
     public boolean isUnlocked() {

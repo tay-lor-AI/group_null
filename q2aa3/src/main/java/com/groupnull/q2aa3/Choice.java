@@ -26,6 +26,6 @@ public class Choice extends Dialogue {
         if (topicToUnlock != null) {
             topicToUnlock.unlock();
         }
-        return this.getNextDialouge();
+        return this.getNextDialogue();
     }
 }
