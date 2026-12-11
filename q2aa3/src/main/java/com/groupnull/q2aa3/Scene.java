@@ -26,12 +26,16 @@ public class Scene {
         return dialogueList;
     }
 
+    public void show(Dialogue dialogue) {
+        dialogue.getSpeaker().display(0);
+        dialogue.display();
+    }
+
     public void start() {
         if (dialogueList.isEmpty()) {
             return;
         }
-        dialogueList.get(0).getSpeaker().display(0);
-        dialogueList.get(0).display();
+        show(dialogueList.get(0));
     }
 
     public void end() {
