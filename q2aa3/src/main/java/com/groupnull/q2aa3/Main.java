@@ -10,8 +10,7 @@ public class Main {
         Dialogue dialogue2 = new Dialogue("S1D2", ares,
                 "HAH! You hide behind your pretencious idea of strategy, as if it is anything compared to true bloodshed.");
         Dialogue dialogue1 = new Dialogue("S1D1", athena, "Your definition of war is as simple as you.", dialogue2);
-        Dialogue dialogue3 = new Dialogue("S2D1", ares, "WARFARE IS ALL THERE IS. SHE DARED TO CHALLENGE ME!",
-                dialogue2);
+        Dialogue dialogue3 = new Dialogue("S2D1", ares, "WARFARE IS ALL THERE IS. SHE DARED TO CHALLENGE ME!");
         ArrayList<Character> scene1C = new ArrayList<>(Arrays.asList(ares));
         ArrayList<Character> scene2C = new ArrayList<>(Arrays.asList(ares, athena));
         ArrayList<Dialogue> scene1D = new ArrayList<>(Arrays.asList(dialogue1, dialogue2));
@@ -23,7 +22,11 @@ public class Main {
 
         // First Level is Selected and Opening Scene is Played (not real rn)
         if (level1.isUnlocked()) {
-            level1.getScenelist().get(0).start();
+            for (Scene s : level1S) {
+                s.start();
+                level1.advanceNextDay();
+            }
+            level1.advanceNextDay();
         }
 
     }

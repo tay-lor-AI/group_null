@@ -58,19 +58,21 @@ public class Level {
 
     // methods
 
-    public String check() {
+    public void check() {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter the name of the suspect: ");
         String suspect = scanner.nextLine();
         if (suspect == null) {
-            return "Select a suspect first.";
+            System.out.println("Select a suspect first.");
         }
         if (suspect.equals(culprit.getName())) {
             completed = true;
-            nextLevel.unlocked = true;
-            return "Correct! The culprit is " + culprit.getName() + ".";
+            if (nextLevel != null) {
+                nextLevel.unlocked = true;
+            }
+            System.out.println("Correct! The culprit is " + culprit.getName() + ".");
         } else {
-            return "Incorrect. The culprit is not " + suspect + ".";
+            System.out.println("Incorrect. The culprit is not " + suspect + ".");
         }
     }
 
