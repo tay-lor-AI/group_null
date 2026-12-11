@@ -26,7 +26,6 @@ public class Main {
                 s.start();
                 level1.advanceNextDay();
             }
-            level1.advanceNextDay();
         }
 
     }

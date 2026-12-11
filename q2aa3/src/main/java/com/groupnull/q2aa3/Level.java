@@ -15,7 +15,7 @@ public class Level {
     public Level(boolean unlocked, int maxDays, Character culprit, ArrayList<Scene> sceneList, Level nextLevel) {
         this.unlocked = unlocked;
         this.completed = false;
-        this.days = 0;
+        this.days = 1;
         this.maxDays = maxDays;
         this.culprit = culprit;
         this.nextLevel = nextLevel;
