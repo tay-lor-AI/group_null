@@ -52,13 +52,18 @@ public class Character {
     }
 
     public Dialogue discuss(Topic topic) {
-        if (topicList.contains(topic) && topic.isAccessible()) {
+        if (discussionPoints.contains(topic) && topic.isAccessible()) {
             return topic.getCorrespondingDialogue();
         }
         return null;
     }
 
     public void display(int spriteNumber) {
-        System.out.printf("%s sprite changes to sprite number %d%n \n", this.name, spriteNumber);
+        if (spriteNumber >= 0 && spriteNumber < sprites.size()) {
+            System.out.println(name + " displays sprite " + spriteNumber);
+            // have not figured out how to display images in console, so this is just a placeholder for now
+        } else {
+            System.out.println(name + " has no sprite to display.");
+        }
     }
 }

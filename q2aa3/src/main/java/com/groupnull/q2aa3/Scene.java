@@ -27,6 +27,9 @@ public class Scene {
     }
 
     public void start() {
+        if (dialogueList.isEmpty()) {
+            return;
+        }
         dialogueList.get(0).getSpeaker().display(0);
         dialogueList.get(0).display();
     }
