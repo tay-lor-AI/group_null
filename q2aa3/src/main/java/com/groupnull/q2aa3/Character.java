@@ -41,14 +41,10 @@ public class Character {
         return sprites;
     }
 
-    public ArrayList<Image> getSprites() {
-        return sprites;
-    }
-
     // methods
 
     public void addTopic(Topic topic) {
-        discussionPoints.add(topic);
+        topicList.add(topic);
     }
 
     public void adjustFavorability(int change) {
@@ -56,7 +52,7 @@ public class Character {
     }
 
     public Dialogue discuss(Topic topic) {
-        if (discussionPoints.contains(topic) && topic.isAccessible()) {
+        if (topicList.contains(topic) && topic.isAccessible()) {
             return topic.getCorrespondingDialogue();
         }
         return null;
