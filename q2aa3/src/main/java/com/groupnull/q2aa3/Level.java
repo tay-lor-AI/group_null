@@ -1,6 +1,7 @@
 package com.groupnull.q2aa3;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Level {
     private boolean unlocked;
@@ -57,22 +58,26 @@ public class Level {
 
     // methods
 
-    public String check(Character suspect) {
+    public String check() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter the name of the suspect: ");
+        String suspect = scanner.nextLine();
         if (suspect == null) {
             return "Select a suspect first.";
         }
-        if (suspect == culprit) {
+        if (suspect.equals(culprit.getName())) {
             completed = true;
             nextLevel.unlocked = true;
             return "Correct! The culprit is " + culprit.getName() + ".";
         } else {
-            return "Incorrect. The culprit is not " + suspect.getName() + ".";
+            return "Incorrect. The culprit is not " + suspect + ".";
         }
     }
 
     public void advanceNextDay() {
         if (days >= maxDays) {
             System.out.println("You are out of time. Choose a suspect to accuse.");
+            this.check();
         } else {
             days++;
             System.out.println("You have advanced to the next day.");
