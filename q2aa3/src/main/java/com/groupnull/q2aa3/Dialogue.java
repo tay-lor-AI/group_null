@@ -36,7 +36,7 @@ public class Dialogue {
         return speaker;
     }
 
-    public Dialogue getNextDialouge() {
+    public Dialogue getNextDialogue() {
         return nextDialogue;
     }
 
