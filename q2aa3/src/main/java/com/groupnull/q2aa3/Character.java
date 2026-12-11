@@ -1,18 +1,25 @@
 package com.groupnull.q2aa3;
 
-public class Character {
-    private String name, alignment;
-    private int favorability;
-    // wait for topic to be added
+import java.util.ArrayList;
 
-    public Character(String name, String alignment) {
+public enum Alignment {
+    LAWFUL, NEUTRAL, CHAOTIC
+}
+
+public class Character {
+    private final String name;
+    private final Alignment alignment;
+    private int favorability;
+    private final ArrayList<Topic> topicList = new ArrayList<>();
+
+    public Character(String name, Alignment alignment) {
         this.name = name;
         this.alignment = alignment;
         this.favorability = 0;
     }
 
     // if favorability must be defined
-    public Character(String name, String alignment, int favorability) {
+    public Character(String name, Alignment alignment, int favorability) {
         this.name = name;
         this.alignment = alignment;
         this.favorability = favorability;
@@ -23,11 +30,32 @@ public class Character {
         return name;
     }
 
-    public String getAlignment() {
+    public Alignment getAlignment() {
         return alignment;
     }
 
     public int getFavorability() {
         return favorability;
+    }
+
+    public ArrayList<Topic> getTopicList() {
+        return topicList;
+    }
+
+    // methods
+
+    public void addTopic(Topic topic) {
+        topicList.add(topic);
+    }
+
+    public void adjustFavorability(int change) {
+        favorability += change;
+    }
+
+    public Dialogue discuss(Topic topic) {
+        if (topicList.contains(topic) && topic.isAccessible()) {
+            return topic.getCorrespondingDialogue();
+        }
+        return null;
     }
 }

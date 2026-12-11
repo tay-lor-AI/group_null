@@ -2,18 +2,28 @@ package com.groupnull.q2aa3;
 
 import java.util.ArrayList;
 
-public class Topic {
-    private Dialogue correspondingDialogue;
-    private boolean accessible;
-    private String alignment;
+public enum Alignment {
+    LAWFUL, NEUTRAL, CHAOTIC
+}
 
-    public Topic(Dialogue correspondingDialogue, boolean accessible, String alignment) {
+public class Topic {
+    private final String name;
+    private final Dialogue correspondingDialogue;
+    private boolean accessible;
+    private final Alignment alignment;
+
+    public Topic(String name, Dialogue correspondingDialogue, boolean accessible, Alignment alignment) {
+        this.name = name;
         this.correspondingDialogue = correspondingDialogue;
         this.accessible = accessible;
         this.alignment = alignment;
     }
 
     // getters
+
+    public String getName() {
+        return name;
+    }
 
     public Dialogue getCorrespondingDialogue() {
         return correspondingDialogue;
@@ -23,7 +33,7 @@ public class Topic {
         return accessible;
     }
 
-    public String getAlignment() {
+    public Alignment getAlignment() {
         return alignment;
     }
 
@@ -34,9 +44,6 @@ public class Topic {
     }
 
     public boolean aligned(Character character) {
-        if (character.getAlignment().equals(alignment)) {
-            return true;
-        }
-        return false;
+        return (character.getAlignment() == alignment);
     }
 }
