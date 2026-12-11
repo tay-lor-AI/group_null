@@ -73,7 +73,8 @@ public class Level {
     public void advanceNextDay() {
         if (days >= maxDays) {
             System.out.println("You are out of time. Choose a suspect to accuse.");
-        } else {
+        } 
+        else {
             days++;
             System.out.println("You have advanced to the next day.");
         }

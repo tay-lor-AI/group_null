@@ -1,14 +1,14 @@
 package com.groupnull.q2aa3;
 
-import java.util.ArrayList;
 import java.awt.Image;
+import java.util.ArrayList;
 
 public class Character {
     private final String name;
     private final Alignment alignment;
     private int favorability;
     private final ArrayList<Topic> topicList = new ArrayList<>();
-    private ArrayList<Image> sprites = new ArrayList<>(); // not currently used
+    private final ArrayList<Image> sprites = new ArrayList<>(); // not currently used
 
     public Character(String name, Alignment alignment) {
         this(name, alignment, 0);

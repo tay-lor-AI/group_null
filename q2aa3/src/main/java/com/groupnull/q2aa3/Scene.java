@@ -4,8 +4,8 @@ import java.util.ArrayList;
 
 public class Scene {
     private final String id;
-    private ArrayList<Character> characterList;
-    private ArrayList<Dialogue> dialogueList;
+    private final ArrayList<Character> characterList;
+    private final ArrayList<Dialogue> dialogueList;
     protected static Dialogue current = null;
 
     public Scene(String id, ArrayList<Character> characters, ArrayList<Dialogue> dialogue) {

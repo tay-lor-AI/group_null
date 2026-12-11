@@ -1,7 +1,5 @@
 package com.groupnull.q2aa3;
 
-import java.util.ArrayList;
-
 public class Topic {
     private final String name;
     private final Dialogue correspondingDialogue;
